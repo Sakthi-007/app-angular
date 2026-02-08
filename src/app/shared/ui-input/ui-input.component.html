@@ -1,1 +1,23 @@
-<p>ui-input works!</p>
+  <div class="ui-input-wrapper">
+      <label *ngIf="label" [for]="id" class="ui-input-label">{{ label }}</label>
+      <input 
+        *ngIf="type !== 'textarea'"
+        [id]="id"
+        [type]="type"
+        [placeholder]="placeholder"
+        [value]="value"
+        [disabled]="disabled"
+        (input)="onInputChange($event)"
+        (blur)="onTouched()"
+        class="ui-input" />
+      <textarea 
+        *ngIf="type === 'textarea'"
+        [id]="id"
+        [placeholder]="placeholder"
+        [value]="value"
+        [disabled]="disabled"
+        [rows]="rows"
+        (input)="onInputChange($event)"
+        (blur)="onTouched()"
+        class="ui-input ui-textarea"></textarea>
+    </div>

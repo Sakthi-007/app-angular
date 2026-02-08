@@ -1,1 +1,6 @@
-<p>ui-card works!</p>
+<div
+[class]="'ui-card' +(clickable)?'ui-card--clickable' : ''"
+(click)="onCardClick.emit()"
+>
+    <ng-content></ng-content>
+</div>

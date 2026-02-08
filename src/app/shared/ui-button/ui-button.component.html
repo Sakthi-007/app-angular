@@ -1,1 +1,7 @@
-<p>ui-button works!</p>
+<button 
+      [type]="type"
+      [disabled]="disabled"
+      [class]="'ui-button ui-button--' + variant"
+      (click)="onClick.emit($event)">
+      <ng-content></ng-content>
+    </button>

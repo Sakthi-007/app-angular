@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,Input } from '@angular/core';
 
 @Component({
   selector: 'app-ui-tag',
@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './ui-tag.component.css'
 })
 export class UiTagComponent {
-
+@Input() text:string="";
 }
