@@ -1,1 +1,121 @@
-<p>post-detail works!</p>
+<app-ui-model [isOpen]="true" [title]="'Meme Details'" (onClose)="onClose.emit()">
+  <div class="post-detail">
+    <!-- Header -->
+    <div class="detail-header">
+      <div class="author-info">
+        <strong>{{ post.authorName }}</strong>
+        <span class="team-badge">{{ post.team }}</span>
+      </div>
+      <span class="timestamp">{{ getRelativeTime(post.timestamp) }}</span>
+    </div>
+
+    <!-- Title -->
+    <h2 *ngIf="post.title" class="detail-title">{{ post.title }}</h2>
+
+    <!-- Body with Spoilers -->
+    <div class="detail-body">
+      <span *ngFor="let segment of segments; let i = index">
+        <span *ngIf="!segment.isSpoiler">{{ segment.text }}</span>
+        <span 
+          *ngIf="segment.isSpoiler"
+          [class.spoiler]="!segment.isRevealed"
+          [class.spoiler-revealed]="segment.isRevealed"
+          (click)="toggleSpoiler(i)">
+          {{ segment.text }}
+        </span>
+      </span>
+    </div>
+
+    <!-- Spoiler Controls -->
+     @if(hasSpoilers){
+
+         <div class="spoiler-controls" >
+             <button 
+             class="spoiler-btn"
+             *ngIf="!allSpoilersRevealed"
+        (click)="expandAllSpoilers()">
+        Expand All Spoilers
+      </button>
+      <button 
+        class="spoiler-btn"
+        *ngIf="allSpoilersRevealed"
+        (click)="collapseAllSpoilers()">
+        Collapse All Spoilers
+    </button>
+</div>
+}
+
+    <!-- Metadata -->
+    <div class="detail-meta">
+      <div class="tags-section">
+        <app-ui-tag *ngFor="let tag of post.tags" [text]="'#' + tag"></app-ui-tag>
+      </div>
+      <span class="mood-badge">{{ post.mood }}</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section">
+      <span>❤️ {{ post.likedBy.length }} likes</span>
+      <span>🔖 {{ post.bookmarkedBy.length }} bookmarks</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <app-ui-button 
+        [variant]="isLiked ? 'primary' : 'secondary'"
+        (onClick)="toggleLike()">
+        {{ isLiked ? '❤️ Liked' : '🤍 Like' }}
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="isBookmarked ? 'primary' : 'secondary'"
+        (onClick)="toggleBookmark()">
+        {{ isBookmarked ? '🔖 Saved' : '☆ Save' }}
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="'secondary'"
+        (onClick)="copyLink()">
+        📋 Copy Link
+      </app-ui-button>
+
+      <app-ui-button 
+        *ngIf="canEdit()"
+        [variant]="'secondary'"
+        (onClick)="editPost()">
+        ✏️ Edit
+      </app-ui-button>
+
+      <app-ui-button 
+        *ngIf="canEdit()"
+        [variant]="'danger'"
+        (onClick)="deletePost()">
+        🗑️ Delete
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="'secondary'"
+        (onClick)="openFlagDialog()">
+        🚩 Report
+      </app-ui-button>
+    </div>
+
+    <!-- Flag Dialog -->
+    <div class="flag-dialog" *ngIf="showFlagDialog">
+      <h3>Report this post</h3>
+      <textarea 
+        [(ngModel)]="flagReason"
+        placeholder="Why are you reporting this post?"
+        rows="4"
+        class="flag-textarea"></textarea>
+      <div class="flag-actions">
+        <app-ui-button [variant]="'danger'" (onClick)="submitFlag()">
+          Submit Report
+        </app-ui-button>
+        <app-ui-button [variant]="'secondary'" (onClick)="cancelFlag()">
+          Cancel
+        </app-ui-button>
+      </div>
+    </div>
+  </div>
+</app-ui-model>

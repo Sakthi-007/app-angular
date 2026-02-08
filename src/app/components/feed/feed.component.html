@@ -1,1 +1,83 @@
-<p>feed works!</p>
+<div class="feed-container">
+  <header class="feed-header">
+    <h1>HashedIn Memes 😄</h1>
+    <app-ui-button [variant]="'primary'" (onClick)="openComposer()">
+      + New Meme
+    </app-ui-button>
+  </header>
+
+  <div class="feed-controls">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+        placeholder="Search memes..."
+        class="search-input" />
+    </div>
+
+    <div class="filters">
+      <app-ui-button 
+        [variant]="preferences.showSavedOnly ? 'primary' : 'secondary'"
+        (onClick)="toggleSavedFilter()">
+        {{ preferences.showSavedOnly ? '★ Saved' : '☆ Show Saved' }}
+      </app-ui-button>
+
+      <select [(ngModel)]="preferences.sortBy" (change)="applyFilters()" class="sort-select">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="posts-list">
+    <app-ui-card 
+      *ngFor="let post of filteredPosts"
+      [clickable]="true"
+      (onCardClick)="openPost(post)">
+      <div class="post-header">
+        <div>
+          <strong>{{ post.authorName }}</strong>
+          <span class="post-team">{{ post.team }}</span>
+        </div>
+        <span class="post-time">{{ getRelativeTime(post.timestamp) }}</span>
+      </div>
+
+      <h3 *ngIf="post.title" class="post-title">{{ post.title }}</h3>
+      
+      <p class="post-body">{{ getPreview(post.body) }}</p>
+
+      <div class="post-meta">
+        <div class="post-tags">
+          <app-ui-tag *ngFor="let tag of post.tags" [text]="'#' + tag"></app-ui-tag>
+        </div>
+        <span class="post-mood">{{ post.mood }}</span>
+      </div>
+
+      <div class="post-stats">
+        <span>❤️ {{ post.likedBy.length }}</span>
+        <span>🔖 {{ post.bookmarkedBy.length }}</span>
+      </div>
+    </app-ui-card>
+
+    <p *ngIf="filteredPosts.length === 0" class="no-posts">
+      No memes found. Be the first to post! 🎉
+    </p>
+  </div>
+</div>
+
+<!-- Modals -->
+<app-post-detail 
+  *ngIf="selectedPost"
+  [post]="selectedPost"
+  [currentUser]="currentUser"
+  (onClose)="closePostDetail()"
+  (onEdit)="editPost($event)">
+</app-post-detail>
+
+<app-post-composer
+  *ngIf="showComposer"
+  [currentUser]="currentUser"
+  [editingPost]="editingPost"
+  (onClose)="closeComposer()">
+</app-post-composer>

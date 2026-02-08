@@ -4,22 +4,54 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class StorageService {
+  
+  private get storage(): Storage | null {
+    try {
+      return typeof window !== 'undefined' ? window.localStorage : null;
+    } catch {
+      return null;
+    }
+  }
+
   get<T>(key: string): T | null {
-  const data = localStorage.getItem(key);
-  return data ? JSON.parse(data):null;
+    if (!this.storage) return null;
+    
+    try {
+      const data = this.storage.getItem(key);
+      return data ? JSON.parse(data) : null;
+    } catch (error) {
+      console.error('Error reading from localStorage:', error);
+      return null;
+    }
   }
 
-  set<T>(key:string ,value:T):void{
-    localStorage.setItem(key,JSON.stringify(value));
-
+  set<T>(key: string, value: T): void {
+    if (!this.storage) return;
+    
+    try {
+      this.storage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.error('Error writing to localStorage:', error);
+    }
   }
 
-  remove(key:string):void{
-    localStorage.removeItem(key);
+  remove(key: string): void {
+    if (!this.storage) return;
+    
+    try {
+      this.storage.removeItem(key);
+    } catch (error) {
+      console.error('Error removing from localStorage:', error);
+    }
   }
 
-  clear():void{
-    localStorage.clear();
+  clear(): void {
+    if (!this.storage) return;
+    
+    try {
+      this.storage.clear();
+    } catch (error) {
+      console.error('Error clearing localStorage:', error);
+    }
   }
-  constructor() { }
 }
