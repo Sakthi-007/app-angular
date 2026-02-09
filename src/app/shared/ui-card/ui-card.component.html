@@ -1,6 +1,6 @@
 <div
-[class]="'ui-card' +(clickable)?'ui-card--clickable' : ''"
-(click)="onCardClick.emit()"
->
-    <ng-content></ng-content>
+  [class.ui-card]="true"
+  [class.ui-card--clickable]="clickable"
+  (click)="onCardClick.emit()">
+  <ng-content></ng-content>
 </div>

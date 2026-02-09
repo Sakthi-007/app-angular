@@ -1,0 +1,56 @@
+<div class="saved-container">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back to Profile</button>
+    <h1>🔖 Saved Memes</h1>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <p>Loading your saved memes...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && !error && savedPosts.length === 0">
+    <div class="empty-icon">📚</div>
+    <h2>No Saved Memes Yet</h2>
+    <p>Bookmark memes you want to revisit later!</p>
+    <a routerLink="/feed" class="action-link">Browse Memes →</a>
+  </div>
+
+  <!-- Posts Grid -->
+  <div class="posts-grid" *ngIf="!isLoading && !error && savedPosts.length > 0">
+    <app-ui-card 
+      *ngFor="let post of savedPosts"
+      [clickable]="true"
+      (click)="viewPost(post.id)">
+      <div class="post-card">
+        <div class="post-header">
+          <strong>{{ post.authorName }}</strong>
+          <span class="team-badge">{{ post.team }}</span>
+        </div>
+
+        <h3 *ngIf="post.title" class="post-title">{{ post.title }}</h3>
+
+        <p class="post-body">{{ post.body }}</p>
+
+        <div class="post-meta">
+          <app-ui-tag *ngFor="let tag of post.tags" [text]="'#' + tag"></app-ui-tag>
+          <span class="mood-badge">{{ post.mood }}</span>
+        </div>
+
+        <div class="post-footer">
+          <span class="timestamp">{{ post.timestamp | relativeTime }}</span>
+          <div class="stats">
+            <span>❤️ {{ post.likeCount }}</span>
+            <span>🔖 {{ post.bookmarkCount }}</span>
+          </div>
+        </div>
+      </div>
+    </app-ui-card>
+  </div>
+</div>

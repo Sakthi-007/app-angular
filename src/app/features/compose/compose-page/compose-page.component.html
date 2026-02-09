@@ -1,0 +1,122 @@
+<div class="compose-container">
+  <div class="compose-card">
+    <div class="compose-header">
+      <h1>Create New Meme</h1>
+      <button class="close-btn" (click)="cancel()">✕</button>
+    </div>
+
+    <form [formGroup]="composeForm" (ngSubmit)="onSubmit()" class="compose-form">
+      <!-- Title Input -->
+      <div class="form-group">
+        <label for="title">Title (Optional)</label>
+        <input 
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Give your meme a catchy title..."
+          class="form-input" />
+      </div>
+
+      <!-- Body Textarea -->
+      <div class="form-group">
+        <label for="body">Meme Content *</label>
+        <textarea 
+          id="body"
+          formControlName="body"
+          placeholder="Type your text meme here... Use ||text|| for spoilers"
+          rows="10"
+          class="form-textarea"
+          [class.error]="composeForm.get('body')?.invalid && composeForm.get('body')?.touched"></textarea>
+        <small class="help-text">
+          Tip: Wrap spoilers with ||double pipes|| to hide them by default
+        </small>
+        <small class="error-text" *ngIf="composeForm.get('body')?.invalid && composeForm.get('body')?.touched">
+          Meme content is required
+        </small>
+      </div>
+
+      <!-- Mood Selection -->
+      <div class="form-group">
+        <label>Mood *</label>
+        <div class="mood-selector">
+          <button 
+            *ngFor="let m of moods"
+            type="button"
+            [class.mood-active]="composeForm.value.mood === m"
+            (click)="composeForm.patchValue({mood: m})"
+            class="mood-btn">
+            {{ m }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="form-group">
+        <label for="tag-input">Tags</label>
+        <div class="tag-input-wrapper">
+          <input 
+            id="tag-input"
+            type="text"
+            [(ngModel)]="tagInput"
+            [ngModelOptions]="{standalone: true}"
+            (keypress)="handleTagKeyPress($event)"
+            placeholder="Add tags (press Enter)"
+            class="form-input" />
+          <button 
+            type="button"
+            (click)="addTag()"
+            class="add-tag-btn">
+            + Add
+          </button>
+        </div>
+        
+        <div class="tags-display" *ngIf="tags.length > 0">
+          <span 
+            *ngFor="let tag of tags"
+            class="tag-chip">
+            #{{ tag }}
+            <button 
+              type="button"
+              (click)="removeTag(tag)"
+              class="tag-remove">
+              ×
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Validation Error -->
+      <div class="error-message" *ngIf="validationError">
+        {{ validationError }}
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <app-ui-button 
+          [type]="'submit'"
+          [variant]="'primary'"
+          [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Creating...' : 'Post Meme' }}
+        </app-ui-button>
+
+        <app-ui-button 
+          [type]="'button'"
+          [variant]="'secondary'"
+          (onClick)="cancel()">
+          Cancel
+        </app-ui-button>
+
+        <app-ui-button 
+          [type]="'button'"
+          [variant]="'secondary'"
+          (onClick)="clearDraft()">
+          Clear Draft
+        </app-ui-button>
+      </div>
+
+      <div class="autosave-notice">
+        <small>💾 Auto-saving draft every 3 seconds...</small>
+      </div>
+    </form>
+  </div>
+</div>

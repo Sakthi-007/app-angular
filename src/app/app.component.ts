@@ -1,18 +1,20 @@
 import { Component } from '@angular/core';
-import { FeedComponent } from './components/feed/feed.component';
+import { RouterOutlet } from '@angular/router';
+import { NavbarComponent } from './shared/navbar/navbar.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FeedComponent],
+  imports: [RouterOutlet, NavbarComponent],
   template: `
+    <app-navbar></app-navbar>
     <div class="app-container">
-      <app-feed></app-feed>
+      <router-outlet></router-outlet>
     </div>
   `,
   styles: [`
     .app-container {
-      min-height: 100vh;
+      min-height: calc(100vh - 60px);
       background-color: #f5f5f5;
     }
   `]

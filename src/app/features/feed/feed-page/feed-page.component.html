@@ -1,0 +1,115 @@
+<div class="feed-container">
+  <!-- Header -->
+  <header class="feed-header">
+    <div class="header-content">
+      <h1>HashedIn Memes 😄</h1>
+      <div class="header-actions">
+        <span class="user-info" *ngIf="currentUser">
+          {{ currentUser.name }} ({{ currentUser.role }})
+        </span>
+        <app-ui-button [variant]="'primary'" (onClick)="createPost()">
+          + New Meme
+        </app-ui-button>
+        <app-ui-button [variant]="'secondary'" (onClick)="logout()">
+          Logout
+        </app-ui-button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
+      <a routerLink="/feed" routerLinkActive="active">Feed</a>
+      <a routerLink="/me/profile" routerLinkActive="active">Profile</a>
+      <a routerLink="/me/saved" routerLinkActive="active">Saved</a>
+      <a routerLink="/me/liked" routerLinkActive="active">Liked</a>
+      <a *ngIf="isAdmin" routerLink="/admin/moderation" routerLinkActive="active">Moderation</a>
+    </nav>
+  </header>
+
+  <!-- Filters -->
+  <div class="feed-filters">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery"
+        (input)="updateFilters()"
+        placeholder="Search memes..."
+        class="search-input" />
+    </div>
+
+    <div class="filter-controls">
+      <select [(ngModel)]="selectedTeam" (change)="updateFilters()" class="filter-select">
+        <option value="">All Teams</option>
+        <option *ngFor="let team of teams" [value]="team">{{ team }}</option>
+      </select>
+
+      <select [(ngModel)]="selectedMood" (change)="updateFilters()" class="filter-select">
+        <option value="">All Moods</option>
+        <option *ngFor="let mood of moods" [value]="mood">{{ mood }}</option>
+      </select>
+
+      <select [(ngModel)]="sortBy" (change)="updateFilters()" class="filter-select">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+
+      <app-ui-button 
+        [variant]="showSavedOnly ? 'primary' : 'secondary'"
+        (onClick)="showSavedOnly = !showSavedOnly; updateFilters()">
+        {{ showSavedOnly ? '🔖 Saved' : '☆ Saved Only' }}
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="showLikedOnly ? 'primary' : 'secondary'"
+        (onClick)="showLikedOnly = !showLikedOnly; updateFilters()">
+        {{ showLikedOnly ? '❤️ Liked' : '🤍 Liked Only' }}
+      </app-ui-button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <p>Loading memes...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error">
+    <p>{{ error }}</p>
+    <app-ui-button (onClick)="loadPosts()">Retry</app-ui-button>
+  </div>
+
+  <!-- Posts List -->
+  <div class="posts-list" *ngIf="!isLoading && !error">
+    <app-ui-card 
+      *ngFor="let post of posts"
+      [clickable]="true"
+      (onCardClick)="openPost(post.id)">
+      
+      <div class="post-header">
+        <div>
+          <strong>{{ post.authorName }}</strong>
+          <span class="post-team">{{ post.team }}</span>
+        </div>
+        <span class="post-time">{{ post.timestamp | relativeTime }}</span>
+      </div>
+
+      <h3 *ngIf="post.title" class="post-title">{{ post.title }}</h3>
+      <p class="post-body">{{ getPreview(post.body) }}</p>
+
+      <div class="post-meta">
+        <div class="post-tags">
+          <app-ui-tag *ngFor="let tag of post.tags" [text]="'#' + tag"></app-ui-tag>
+        </div>
+        <span class="post-mood">{{ post.mood }}</span>
+      </div>
+
+      <div class="post-deleted" *ngIf="post.deleted && isAdmin">
+        ⚠️ Deleted
+      </div>
+    </app-ui-card>
+
+    <p *ngIf="posts.length === 0" class="no-posts">
+      No memes found. Be the first to post! 🎉
+    </p>
+  </div>
+</div>

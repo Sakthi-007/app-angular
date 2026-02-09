@@ -1,0 +1,70 @@
+<div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Welcome Back!</h1>
+          <p>Sign in to HashedIn Meme App</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="your.email&#64;hashedin.com"
+              [class.error]="email?.invalid && email?.touched"
+              class="form-input" />
+            <small class="error-text" *ngIf="email?.invalid && email?.touched">
+              <span *ngIf="email?.errors?.['required']">Email is required</span>
+              <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+            </small>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              [class.error]="password?.invalid && password?.touched"
+              class="form-input" />
+            <small class="error-text" *ngIf="password?.invalid && password?.touched">
+              <span *ngIf="password?.errors?.['required']">Password is required</span>
+              <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
+            </small>
+          </div>
+
+          <!-- Error Message -->
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Submit Button -->
+          <app-ui-button 
+            [type]="'submit'"
+            [variant]="'primary'"
+            [disabled]="isLoading"
+            class="submit-btn">
+            {{ isLoading ? 'Signing in...' : 'Sign In' }}
+          </app-ui-button>
+
+          <!-- Register Link -->
+          <div class="auth-footer">
+            <p>Don't have an account? <a routerLink="/auth/register">Sign up</a></p>
+          </div>
+
+          <!-- Demo Credentials -->
+          <div class="demo-info">
+            <h4>Demo Credentials:</h4>
+            <ul>
+              <li><strong>User:</strong> john.doe&#64;hashedin.com / password123</li>
+              <li><strong>Admin:</strong> admin&#64;hashedin.com / password123</li>
+            </ul>
+          </div>
+        </form>
+      </div>
+    </div>

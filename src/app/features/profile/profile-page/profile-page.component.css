@@ -1,0 +1,167 @@
+.profile-container {
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.profile-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.profile-header {
+  padding: 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+
+.email {
+  margin: 0 0 12px 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+.team-badge,
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-right: 8px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.role-badge.role-admin {
+  background: rgba(255, 215, 0, 0.3);
+  font-weight: 600;
+}
+
+.profile-stats {
+  padding: 24px 32px;
+  border-bottom: 1px solid #eee;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.profile-links {
+  padding: 12px;
+}
+
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+}
+
+.profile-link:hover {
+  background-color: #f5f5f5;
+  color: #667eea;
+}
+
+.link-icon {
+  font-size: 24px;
+}
+
+.profile-link span:nth-child(2) {
+  flex: 1;
+  font-weight: 500;
+}
+
+.link-arrow {
+  color: #ccc;
+  transition: transform 0.2s;
+}
+
+.profile-link:hover .link-arrow {
+  transform: translateX(4px);
+  color: #667eea;
+}
+
+.admin-link {
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+}
+
+.admin-link:hover {
+  background-color: #ffecb5;
+}
+
+.profile-actions {
+  padding: 24px 32px;
+  border-top: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+
+  .profile-info h1 {
+    font-size: 22px;
+  }
+
+  .profile-stats,
+  .profile-actions {
+    padding: 20px;
+  }
+}

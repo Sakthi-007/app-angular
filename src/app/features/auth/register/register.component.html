@@ -1,0 +1,111 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Join Us!</h1>
+      <p>Create your HashedIn Meme App account</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- Name Input -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input 
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="John Doe"
+          [class.error]="name?.invalid && name?.touched"
+          class="form-input" />
+        <small class="error-text" *ngIf="name?.invalid && name?.touched">
+          <span *ngIf="name?.errors?.['required']">Name is required</span>
+          <span *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters</span>
+        </small>
+      </div>
+
+      <!-- Email Input -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="your.email@hashedin.com"
+          [class.error]="email?.invalid && email?.touched"
+          class="form-input" />
+        <small class="error-text" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">Email is required</span>
+          <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+        </small>
+      </div>
+
+      <!-- Team Select -->
+      <div class="form-group">
+        <label for="team">Team</label>
+        <select 
+          id="team"
+          formControlName="team"
+          [class.error]="team?.invalid && team?.touched"
+          class="form-input">
+          <option value="">Select your team</option>
+          <option *ngFor="let t of teams" [value]="t">{{ t }}</option>
+        </select>
+        <small class="error-text" *ngIf="team?.invalid && team?.touched">
+          <span *ngIf="team?.errors?.['required']">Please select a team</span>
+        </small>
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.error]="password?.invalid && password?.touched"
+          class="form-input" />
+        <small class="error-text" *ngIf="password?.invalid && password?.touched">
+          <span *ngIf="password?.errors?.['required']">Password is required</span>
+          <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
+        </small>
+      </div>
+
+      <!-- Confirm Password Input -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input 
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          [class.error]="confirmPassword?.invalid && confirmPassword?.touched"
+          class="form-input" />
+        <small class="error-text" *ngIf="confirmPassword?.invalid && confirmPassword?.touched">
+          <span *ngIf="confirmPassword?.errors?.['required']">Please confirm your password</span>
+        </small>
+        <small class="error-text" *ngIf="registerForm.errors?.['passwordMismatch'] && confirmPassword?.touched">
+          Passwords do not match
+        </small>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Submit Button -->
+      <app-ui-button 
+        [type]="'submit'"
+        [variant]="'primary'"
+        [disabled]="isLoading"
+        class="submit-btn">
+        {{ isLoading ? 'Creating account...' : 'Sign Up' }}
+      </app-ui-button>
+
+      <!-- Login Link -->
+      <div class="auth-footer">
+        <p>Already have an account? <a routerLink="/auth/login">Sign in</a></p>
+      </div>
+    </form>
+  </div>
+</div>

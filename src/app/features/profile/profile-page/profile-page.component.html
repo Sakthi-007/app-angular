@@ -1,0 +1,54 @@
+<div class="profile-container">
+  <div class="profile-card" *ngIf="currentUser">
+    <div class="profile-header">
+      <div class="avatar">{{ currentUser.name.charAt(0).toUpperCase() }}</div>
+      <div class="profile-info">
+        <h1>{{ currentUser.name }}</h1>
+        <p class="email">{{ currentUser.email }}</p>
+        <span class="team-badge">{{ currentUser.team }}</span>
+        <span class="role-badge" [class.role-admin]="currentUser.role === 'admin'">
+          {{ currentUser.role }}
+        </span>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div class="stat-item">
+        <span class="stat-label">Member Since</span>
+        <span class="stat-value">Recently</span>
+      </div>
+    </div>
+
+    <div class="profile-links">
+      <a routerLink="/me/liked" class="profile-link">
+        <span class="link-icon">❤️</span>
+        <span>Liked Memes</span>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a routerLink="/me/saved" class="profile-link">
+        <span class="link-icon">🔖</span>
+        <span>Saved Memes</span>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a routerLink="/feed" class="profile-link">
+        <span class="link-icon">📝</span>
+        <span>All Memes</span>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a *ngIf="currentUser.role === 'admin'" routerLink="/admin/moderation" class="profile-link admin-link">
+        <span class="link-icon">🛡️</span>
+        <span>Admin Moderation</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="profile-actions">
+      <app-ui-button [variant]="'danger'" (onClick)="logout()">
+        Logout
+      </app-ui-button>
+    </div>
+  </div>
+</div>

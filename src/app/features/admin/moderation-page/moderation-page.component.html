@@ -1,0 +1,128 @@
+<div class="moderation-container">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back to Profile</button>
+    <h1>🛡️ Admin Moderation</h1>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button 
+      class="filter-tab"
+      [class.active]="filterStatus === 'open'"
+      (click)="changeFilter('open')">
+      Open Flags
+    </button>
+    <button 
+      class="filter-tab"
+      [class.active]="filterStatus === 'closed'"
+      (click)="changeFilter('closed')">
+      Closed Flags
+    </button>
+    <button 
+      class="filter-tab"
+      [class.active]="filterStatus === 'all'"
+      (click)="changeFilter('all')">
+      All Flags
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <p>Loading flags...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && !error && flagsWithPosts.length === 0">
+    <div class="empty-icon">✅</div>
+    <h2>No Flags Found</h2>
+    <p *ngIf="filterStatus === 'open'">All clear! No posts have been reported.</p>
+    <p *ngIf="filterStatus === 'closed'">No closed flags yet.</p>
+    <p *ngIf="filterStatus === 'all'">No flags in the system.</p>
+  </div>
+
+  <!-- Flags List -->
+  <div class="flags-list" *ngIf="!isLoading && !error && flagsWithPosts.length > 0">
+    <app-ui-card *ngFor="let item of flagsWithPosts" class="flag-card">
+      <div class="flag-item">
+        <!-- Flag Info -->
+        <div class="flag-info">
+          <div class="flag-header">
+            <span class="flag-id">Flag #{{ item.flag.id }}</span>
+            <span 
+              class="flag-status"
+              [class.status-open]="item.flag.status === 'open'"
+              [class.status-closed]="item.flag.status === 'closed'">
+              {{ item.flag.status }}
+            </span>
+          </div>
+
+          <div class="flag-reason">
+            <strong>Reason:</strong> {{ item.flag.reason }}
+          </div>
+
+          <div class="flag-meta">
+            <span>Reported by User #{{ item.flag.userId }}</span>
+            <span>{{ item.flag.timestamp | relativeTime }}</span>
+          </div>
+        </div>
+
+        <!-- Post Preview -->
+        <div class="post-preview">
+          <div class="post-preview-header">
+            <strong>{{ item.post.authorName }}</strong>
+            <span class="team-badge">{{ item.post.team }}</span>
+            <span 
+              *ngIf="item.post.deleted"
+              class="deleted-badge">
+              DELETED
+            </span>
+          </div>
+
+          <h4 *ngIf="item.post.title" class="post-preview-title">{{ item.post.title }}</h4>
+
+          <p class="post-preview-body">{{ item.post.body }}</p>
+
+          <div class="post-preview-meta">
+            <span class="mood-badge">{{ item.post.mood }}</span>
+            <span class="post-timestamp">{{ item.post.timestamp | relativeTime }}</span>
+          </div>
+        </div>
+
+        <!-- Admin Actions -->
+        <div class="admin-actions">
+          <app-ui-button 
+            [variant]="'secondary'"
+            (onClick)="viewPost(item.post.id)">
+            👁️ View Full Post
+          </app-ui-button>
+
+          <app-ui-button 
+            *ngIf="item.flag.status === 'open'"
+            [variant]="'primary'"
+            (onClick)="closeFlag(item.flag.id)">
+            ✓ Close Flag
+          </app-ui-button>
+
+          <app-ui-button 
+            *ngIf="item.flag.status === 'open' && !item.post.deleted"
+            [variant]="'danger'"
+            (onClick)="deletePost(item.flag.id, item.post.id)">
+            🗑️ Delete Post
+          </app-ui-button>
+
+          <app-ui-button 
+            *ngIf="item.post.deleted"
+            [variant]="'primary'"
+            (onClick)="restorePost(item.post.id)">
+            ↩️ Restore Post
+          </app-ui-button>
+        </div>
+      </div>
+    </app-ui-card>
+  </div>
+</div>

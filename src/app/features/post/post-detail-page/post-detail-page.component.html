@@ -1,0 +1,140 @@
+<div class="post-detail-container">
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <p>Loading post...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error">
+    <p>{{ error }}</p>
+    <app-ui-button (onClick)="goBack()">Back to Feed</app-ui-button>
+  </div>
+
+  <!-- Post Content -->
+  <div class="post-content" *ngIf="!isLoading && !error && post">
+    <!-- Header -->
+    <div class="post-header">
+      <button class="back-button" (click)="goBack()">← Back to Feed</button>
+      <div class="author-info">
+        <strong>{{ post.authorName }}</strong>
+        <span class="team-badge">{{ post.team }}</span>
+      </div>
+      <span class="timestamp">{{ post.timestamp | relativeTime }}</span>
+    </div>
+
+    <!-- Title -->
+    <h1 *ngIf="post.title" class="post-title">{{ post.title }}</h1>
+
+    <!-- Body with Spoilers -->
+    <div class="post-body">
+      <span *ngFor="let segment of segments; let i = index">
+        <span *ngIf="!segment.isSpoiler">{{ segment.text }}</span>
+        <span 
+          *ngIf="segment.isSpoiler"
+          [class.spoiler]="!segment.isRevealed"
+          [class.spoiler-revealed]="segment.isRevealed"
+          (click)="toggleSpoiler(i)"
+          class="spoiler-text">
+          {{ segment.text }}
+        </span>
+      </span>
+    </div>
+
+    <!-- Spoiler Controls -->
+    <div class="spoiler-controls" *ngIf="hasSpoilers">
+      <button 
+        class="spoiler-btn"
+        *ngIf="!allSpoilersRevealed"
+        (click)="expandAllSpoilers()">
+        👁️ Reveal All Spoilers
+      </button>
+      <button 
+        class="spoiler-btn"
+        *ngIf="allSpoilersRevealed"
+        (click)="collapseAllSpoilers()">
+        🙈 Hide All Spoilers
+      </button>
+    </div>
+
+    <!-- Metadata -->
+    <div class="post-meta">
+      <div class="tags-section">
+        <app-ui-tag *ngFor="let tag of post.tags" [text]="'#' + tag"></app-ui-tag>
+      </div>
+      <span class="mood-badge">{{ post.mood }}</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section">
+      <span>❤️ {{ likeCount }} likes</span>
+      <span>🔖 {{ bookmarkCount }} bookmarks</span>
+      <span *ngIf="flagCount > 0">🚩 {{ flagCount }} flags</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <app-ui-button 
+        [variant]="isLiked ? 'primary' : 'secondary'"
+        (onClick)="toggleLike()">
+        {{ isLiked ? '❤️ Liked' : '🤍 Like' }}
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="isBookmarked ? 'primary' : 'secondary'"
+        (onClick)="toggleBookmark()">
+        {{ isBookmarked ? '🔖 Saved' : '☆ Save' }}
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="'secondary'"
+        (onClick)="copyLink()">
+        📋 Copy Link
+      </app-ui-button>
+
+      <app-ui-button 
+        *ngIf="canEdit()"
+        [variant]="'secondary'"
+        (onClick)="editPost()">
+        ✏️ Edit
+      </app-ui-button>
+
+      <app-ui-button 
+        *ngIf="canDelete()"
+        [variant]="'danger'"
+        (onClick)="deletePost()">
+        🗑️ Delete
+      </app-ui-button>
+
+      <app-ui-button 
+        [variant]="'secondary'"
+        (onClick)="openFlagDialog()">
+        🚩 Report
+      </app-ui-button>
+    </div>
+
+    <!-- Flag Dialog -->
+    <div class="flag-dialog-overlay" *ngIf="showFlagDialog" (click)="cancelFlag()">
+      <div class="flag-dialog" (click)="$event.stopPropagation()">
+        <h3>Report this post</h3>
+        <textarea 
+          [(ngModel)]="flagReason"
+          placeholder="Why are you reporting this post?"
+          rows="4"
+          class="flag-textarea"></textarea>
+        <div class="flag-actions">
+          <app-ui-button [variant]="'danger'" (onClick)="submitFlag()">
+            Submit Report
+          </app-ui-button>
+          <app-ui-button [variant]="'secondary'" (onClick)="cancelFlag()">
+            Cancel
+          </app-ui-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Warning -->
+    <div class="admin-warning" *ngIf="post.deleted && currentUser?.role === 'admin'">
+      ⚠️ This post has been soft-deleted
+    </div>
+  </div>
+</div>

@@ -1,0 +1,206 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "john.doe@hashedin.com",
+      "password": "$2a$10$8K1p/a0dL3.LXDpE5P5ZOeKVqbHbN7VKMhVqZVxqYxXDzNqVqYYQy",
+      "name": "John Doe",
+      "team": "Engineering",
+      "role": "user"
+    },
+    {
+      "id": 2,
+      "email": "jane.smith@hashedin.com",
+      "password": "$2a$10$8K1p/a0dL3.LXDpE5P5ZOeKVqbHbN7VKMhVqZVxqYxXDzNqVqYYQy",
+      "name": "Jane Smith",
+      "team": "Design",
+      "role": "user"
+    },
+    {
+      "id": 3,
+      "email": "admin@hashedin.com",
+      "password": "$2a$10$8K1p/a0dL3.LXDpE5P5ZOeKVqbHbN7VKMhVqZVxqYxXDzNqVqYYQy",
+      "name": "Admin User",
+      "team": "Management",
+      "role": "admin"
+    },
+    {
+      "email": "Sakthi@gmail.com",
+      "password": "$2a$10$GiAbnjeh.EeFEZalClo4POrKPh1OdZ25SnoeLms2mHJnp.5JQZSF6",
+      "name": "Sakthi",
+      "team": "Engineering",
+      "role": "admin",
+      "id": 4
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "userId": 1,
+      "authorName": "John Doe",
+      "team": "Engineering",
+      "title": "My first day at HashedIn",
+      "body": "POV: You realize the coffee machine is the most important tech in the office ☕",
+      "tags": [
+        "office-life",
+        "coffee"
+      ],
+      "mood": "funny",
+      "timestamp": 1707408000000,
+      "deleted": false
+    },
+    {
+      "id": "2",
+      "userId": 2,
+      "authorName": "Jane Smith",
+      "team": "Design",
+      "title": "Client Feedback",
+      "body": "When the client says 'make it pop' ||I just increase the font size by 2px||",
+      "tags": [
+        "design",
+        "clients"
+      ],
+      "mood": "sarcastic",
+      "timestamp": 1707421200000,
+      "deleted": false
+    },
+    {
+      "id": "3",
+      "userId": 1,
+      "authorName": "John Doe",
+      "team": "Engineering",
+      "title": "Code Review Haiku",
+      "body": "Code review comments\nThirty suggestions posted\nAll say 'nit: spacing'",
+      "tags": [
+        "coding",
+        "code-review"
+      ],
+      "mood": "relatable",
+      "timestamp": 1707434400000,
+      "deleted": false
+    },
+    {
+      "id": "4",
+      "userId": 2,
+      "authorName": "Jane Smith",
+      "team": "Design",
+      "title": "Design vs Development",
+      "body": "Designer: 'Can we make this button float and spin?' ||Developer: 'We can, but should we?'||",
+      "tags": [
+        "design",
+        "development"
+      ],
+      "mood": "chaotic",
+      "timestamp": 1707440000000,
+      "deleted": false
+    },
+    {
+      "id": "5",
+      "userId": 1,
+      "authorName": "John Doe",
+      "team": "Engineering",
+      "body": "When you finally fix that bug that's been haunting you for days... ||It was a missing semicolon||",
+      "tags": [
+        "bugs",
+        "coding"
+      ],
+      "mood": "relatable",
+      "timestamp": 1707450000000,
+      "deleted": false
+    },
+    {
+      "id": "6",
+      "userId": 3,
+      "authorName": "Admin User",
+      "team": "Management",
+      "title": "Meeting Culture",
+      "body": "This meeting could have been an email. But this email could have been a Slack message. And that Slack message could have been not sent at all.",
+      "tags": [
+        "meetings",
+        "communication"
+      ],
+      "mood": "sarcastic",
+      "timestamp": 1707460000000,
+      "deleted": false
+    },
+    {
+      "id": "7",
+      "userId": 2,
+      "authorName": "Jane Smith",
+      "team": "Design",
+      "title": "Color Theory",
+      "body": "Client: 'Can you make it more blue?'\nMe: 'It's already #0000FF'\nClient: 'Yes, but can you make it MORE blue?'",
+      "tags": [
+        "design",
+        "clients",
+        "colors"
+      ],
+      "mood": "funny",
+      "timestamp": 1707470000000,
+      "deleted": false
+    },
+    {
+      "id": "8",
+      "userId": 1,
+      "authorName": "John Doe",
+      "team": "Engineering",
+      "title": "Documentation",
+      "body": "//TODO: Write better comments\n//TODO: Add documentation\n//TODO: Remember to remove TODO comments",
+      "tags": [
+        "coding",
+        "documentation"
+      ],
+      "mood": "relatable",
+      "timestamp": 1707480000000,
+      "deleted": false
+    },
+    {
+      "id": "9",
+      "userId": 2,
+      "authorName": "Jane Smith",
+      "team": "Design",
+      "title": "Feedback Loop",
+      "body": "Design feedback in a nutshell: 'I'll know it when I see it' ||Spoiler: They never know it when they see it||",
+      "tags": [
+        "design",
+        "feedback"
+      ],
+      "mood": "wholesome",
+      "timestamp": 1707490000000,
+      "deleted": false
+    },
+    {
+      "id": "10",
+      "userId": 1,
+      "authorName": "John Doe",
+      "team": "Engineering",
+      "title": "Production Day",
+      "body": "Friday at 4:45 PM: 'Let's push this small change to production. What could go wrong?' ||Everything. Everything went wrong.||",
+      "tags": [
+        "production",
+        "deployment",
+        "friday"
+      ],
+      "mood": "chaotic",
+      "timestamp": 1707500000000,
+      "deleted": false
+    }
+  ],
+  "likes": [
+    {
+      "userId": 4,
+      "postId": "10",
+      "timestamp": 1770659452077,
+      "id": 1
+    }
+  ],
+  "bookmarks": [
+    {
+      "userId": 4,
+      "postId": "10",
+      "timestamp": 1770659454775,
+      "id": 1
+    }
+  ],
+  "flags": []
+}
